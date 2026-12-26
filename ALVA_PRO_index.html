@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>ALVA | خدمات التأشيرات والسفر</title>
+<style>
+:root{--navy:#101b35;--navy2:#172747;--gold:#d9b66d;--cream:#f6f4ef;--ink:#20283a;--muted:#687386;--white:#fff;--line:#e7e9ee;--green:#167b59}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Arabic",sans-serif;line-height:1.65}
+header{background:linear-gradient(135deg,var(--navy),#24385e);color:#fff;padding:22px 5vw 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:auto}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px;color:var(--gold)}.lang{border:1px solid #ffffff66;background:transparent;color:white;padding:8px 13px;border-radius:10px}
+.hero{max-width:1100px;margin:36px auto 0}.hero h1{font-size:clamp(27px,5vw,44px);line-height:1.25;margin:0 0 12px}.hero p{color:#dbe2ee;max-width:650px;margin:0 0 22px}
+.btn{display:inline-block;background:var(--gold);color:#17213a;padding:11px 18px;border:0;border-radius:10px;text-decoration:none;font-weight:700;cursor:pointer}
+main{max-width:1100px;margin:-22px auto 50px;padding:0 16px}.notice{background:#fff8e8;border:1px solid #ead7a9;padding:13px 16px;border-radius:12px;margin-bottom:22px;font-size:14px}
+.section-title{margin:28px 0 14px;color:var(--navy);font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #16213a0a}
+.card .ico{font-size:27px}.card h3{margin:8px 0 5px;color:var(--navy)}.card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card a{color:#8b6928;font-weight:700;text-decoration:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d9dee7;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1}
+.secondary{background:#edf0f5;color:var(--navy)}.result{display:none;margin-top:16px;padding:14px;background:#f1f7f4;border:1px solid #cce4d8;border-radius:10px;white-space:pre-wrap;direction:rtl}
+.links{display:flex;flex-wrap:wrap;gap:10px}.links a{background:#f2f4f8;border-radius:9px;padding:10px 13px;color:var(--navy);text-decoration:none;font-weight:700}
+footer{text-align:center;background:var(--navy);color:#dce3ee;padding:24px 16px;font-size:13px}footer strong{color:var(--gold)}
+@media(max-width:600px){form{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{margin-top:25px}header{padding-bottom:42px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="logo">ALVA</div><button class="lang" id="langBtn" type="button">Français</button></div>
+  <div class="hero">
+    <h1 id="heroTitle">رحلتك تبدأ بخطوة صحيحة</h1>
+    <p id="heroText">من تنظيم ملف التأشيرة إلى التحضير للسفر، تجد هنا خدمات ومعلومات تساعدك على الاستعداد بثقة ووضوح.</p>
+    <a class="btn" href="#request" id="heroBtn">اطلب المساعدة</a>
+  </div>
+</header>
+<main>
+  <div class="notice" id="notice">تنبيه: ALVA أداة مساعدة لتنظيم المعلومات والطلبات. لا تضمن الحصول على موعد أو تأشيرة، ولا تمثل سفارة أو مركز استقبال طلبات.</div>
+
+  <h2 class="section-title" id="servicesTitle">خدمات ALVA</h2>
+  <div class="grid">
+    <article class="card"><div class="ico">📅</div><h3 id="s1">مواعيد التأشيرة</h3><p id="d1">روابط مراكز حجز المواعيد الرسمية حسب الوجهة.</p><a href="#official" id="l1">عرض الروابط ←</a></article>
+    <article class="card"><div class="ico">📁</div><h3 id="s2">تجهيز ملف التأشيرة</h3><p id="d2">قائمة تنظيمية للوثائق الأساسية قبل التقديم.</p><a href="#checklist" id="l2">قائمة الوثائق ←</a></article>
+    <article class="card"><div class="ico">📝</div><h3 id="s3">الاستمارات</h3><p id="d3">حضّر بياناتك وملاحظاتك في ملخص واحد.</p><a href="#request" id="l3">ابدأ الطلب ←</a></article>
+    <article class="card"><div class="ico">🌐</div><h3 id="s4">الترجمة والوثائق</h3><p id="d4">نظّم الوثائق التي قد تحتاج إلى ترجمة أو تصديق.</p><a href="#checklist" id="l4">التفاصيل ←</a></article>
+    <article class="card"><div class="ico">✈️</div><h3 id="s5">حجوزات السفر</h3><p id="d5">حضّر معلومات الرحلة والإقامة قبل السفر.</p><a href="#request" id="l5">أضف التفاصيل ←</a></article>
+    <article class="card"><div class="ico">🛡️</div><h3 id="s6">تأمين السفر</h3><p id="d6">تذكير بالتحقق من متطلبات التأمين حسب البلد.</p><a href="#checklist" id="l6">تحقق من القائمة ←</a></article>
+    <article class="card"><div class="ico">💬</div><h3 id="s7">استشارة قبل السفر</h3><p id="d7">دوّن أسئلتك والنقاط التي تريد مراجعتها.</p><a href="#request" id="l7">اكتب سؤالك ←</a></article>
+    <article class="card"><div class="ico">🔎</div><h3 id="s8">متابعة الطلب</h3><p id="d8">احتفظ برقم مرجعك وتابع الحالة عبر الجهة الرسمية.</p><a href="#official" id="l8">المواقع الرسمية ←</a></article>
+  </div>
+
+  <section id="checklist">
+    <h2 class="section-title" id="checkTitle">قائمة تحضير أولية</h2>
+    <div class="panel">
+      <p id="checkIntro">قد تختلف الوثائق حسب نوع التأشيرة والبلد. استخدم هذه القائمة للتنظيم فقط، ثم راجع قائمة الجهة الرسمية.</p>
+      <div class="grid">
+        <label><input type="checkbox"> جواز سفر ساري المفعول</label>
+        <label><input type="checkbox"> صور شخصية بالمواصفات المطلوبة</label>
+        <label><input type="checkbox"> استمارة طلب التأشيرة</label>
+        <label><input type="checkbox"> إثبات الإقامة أو الحجز</label>
+        <label><input type="checkbox"> إثبات الموارد المالية</label>
+        <label><input type="checkbox"> وثائق العمل أو الدراسة</label>
+        <label><input type="checkbox"> تأمين سفر عند طلبه</label>
+        <label><input type="checkbox"> برنامج الرحلة وسبب السفر</label>
+      </div>
+    </div>
+  </section>
+
+  <section id="official">
+    <h2 class="section-title" id="officialTitle">روابط ومواقع رسمية</h2>
+    <div class="panel">
+      <p id="officialIntro">اختر الوجهة ثم افتح الموقع الرسمي للتحقق من الشروط والمواعيد. قد تختلف الجهة المعتمدة حسب بلد الإقامة ونوع التأشيرة.</p>
+      <div class="field" style="max-width:420px;margin-bottom:14px">
+        <label for="country" id="countryLabel">الوجهة</label>
+        <select id="country">
+          <option value="fr">فرنسا</option><option value="es">إسبانيا</option><option value="it">إيطاليا</option><option value="de">ألمانيا</option><option value="ca">كندا</option><option value="uk">بريطانيا</option><option value="us">الولايات المتحدة</option><option value="tr">تركيا</option>
+        </select>
+      </div>
+      <div class="links" id="officialLinks">
+        <a target="_blank" rel="noopener" href="https://france-visas.gouv.fr/">France-Visas</a>
+        <a target="_blank" rel="noopener" href="https://www.tlscontact.com/">TLScontact</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="request">
+    <h2 class="section-title" id="requestTitle">طلب مساعدة / استشارة</h2>
+    <div class="panel">
+      <p id="requestIntro">املأ البيانات لتجهيز ملخص يمكنك نسخه والاحتفاظ به أو إرساله بنفسك. لا يتم إرسال البيانات تلقائيًا إلى ALVA.</p>
+      <form id="requestForm">
+        <div class="field"><label for="name" id="nameLabel">الاسم الكامل</label><input id="name" required autocomplete="name" placeholder="الاسم واللقب"></div>
+        <div class="field"><label for="phone" id="phoneLabel">رقم الهاتف</label><input id="phone" inputmode="tel" placeholder="+213"></div>
+        <div class="field"><label for="destination" id="destLabel">بلد الوجهة</label><select id="destination"><option>فرنسا</option><option>إسبانيا</option><option>إيطاليا</option><option>ألمانيا</option><option>كندا</option><option>بريطانيا</option><option>الولايات المتحدة</option><option>تركيا</option></select></div>
+        <div class="field"><label for="visa" id="visaLabel">نوع التأشيرة</label><select id="visa"><option>سياحية</option><option>دراسة</option><option>عمل</option><option>زيارة عائلية</option><option>أخرى</option></select></div>
+        <div class="field full"><label for="message" id="messageLabel">ما نوع المساعدة التي تحتاجها؟</label><textarea id="message" placeholder="اكتب سؤالك أو تفاصيل طلبك"></textarea></div>
+        <div class="actions"><button class="btn" type="submit" id="makeSummary">إنشاء ملخص الطلب</button><button class="btn secondary" type="reset" id="clearForm">مسح البيانات</button></div>
+      </form>
+      <div class="result" id="result" aria-live="polite"></div>
+      <button class="btn secondary" id="copyBtn" type="button" style="display:none;margin-top:10px">نسخ الملخص</button>
+    </div>
+  </section>
+</main>
+<footer><strong>ALVA</strong><br><span id="footerText">مساعدك لتنظيم خطوات التأشيرة والسفر</span><br>© <span id="year"></span> ALVA</footer>
+<script>
+const official={
+ fr:[["France-Visas","https://france-visas.gouv.fr/"],["TLScontact","https://www.tlscontact.com/"]],
+ es:[["BLS International","https://www.blsspainvisa.com/"]],
+ it:[["VFS Global","https://visa.vfsglobal.com/"]],
+ de:[["السفارة الألمانية في الجزائر","https://algier.diplo.de/"]],
+ ca:[["IRCC - Canada","https://www.canada.ca/en/immigration-refugees-citizenship.html"]],
+ uk:[["UK Visas and Immigration","https://www.gov.uk/government/organisations/uk-visas-and-immigration"]],
+ us:[["U.S. Visas","https://travel.state.gov/content/travel/en/us-visas.html"]],
+ tr:[["القنصلية التركية","https://www.konsolosluk.gov.tr/"]]
+};
+const links=document.getElementById("officialLinks"),country=document.getElementById("country");
+function renderLinks(){links.innerHTML="";(official[country.value]||[]).forEach(([name,url])=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent=name;links.appendChild(a)});}
+country.addEventListener("change",renderLinks);renderLinks();
+document.getElementById("year").textContent=new Date().getFullYear();
+let currentLang="ar";
+const translations={
+ fr:{
+  heroTitle:"Votre voyage commence par la bonne démarche",heroText:"De la préparation du dossier de visa à l'organisation du voyage, ALVA vous aide à structurer vos démarches.",heroBtn:"Demander de l'aide",notice:"Information : ALVA est un outil d'organisation. Il ne garantit ni rendez-vous ni visa et ne représente aucune ambassade ou centre de visas.",
+  servicesTitle:"Services ALVA",s1:"Rendez-vous visa",d1:"Liens vers les organismes de rendez-vous selon la destination.",s2:"Préparation du dossier",d2:"Liste indicative des documents à préparer.",s3:"Formulaires",d3:"Préparez vos informations dans un résumé.",s4:"Traduction et documents",d4:"Organisez les documents à traduire ou légaliser.",s5:"Réservations de voyage",d5:"Préparez les informations de vol et d'hébergement.",s6:"Assurance voyage",d6:"Vérifiez les exigences d'assurance du pays.",s7:"Conseil avant le départ",d7:"Notez vos questions et points à vérifier.",s8:"Suivi de demande",d8:"Conservez votre référence et suivez-la auprès du service officiel.",
+  checkTitle:"Liste de préparation indicative",checkIntro:"Les documents varient selon le pays et le type de visa. Vérifiez toujours la liste officielle.",officialTitle:"Liens officiels",officialIntro:"Choisissez votre destination et consultez le site officiel. Le prestataire peut varier selon votre lieu de résidence et le type de visa.",countryLabel:"Destination",requestTitle:"Demande d'aide / conseil",requestIntro:"Remplissez les champs pour créer un résumé à copier ou conserver. Aucune donnée n'est envoyée automatiquement à ALVA.",nameLabel:"Nom complet",phoneLabel:"Téléphone",destLabel:"Pays de destination",visaLabel:"Type de visa",messageLabel:"De quelle aide avez-vous besoin ?",makeSummary:"Créer le résumé",clearForm:"Effacer",footerText:"Votre assistant pour organiser les démarches de visa et de voyage",l1:"Voir les liens →",l2:"Liste des documents →",l3:"Commencer →",l4:"Détails →",l5:"Ajouter les détails →",l6:"Voir la liste →",l7:"Écrire votre question →",l8:"Sites officiels →"
+ }
+};
+document.getElementById("langBtn").addEventListener("click",()=>{
+ currentLang=currentLang==="ar"?"fr":"ar";
+ const fr=currentLang==="fr";document.documentElement.lang=fr?"fr":"ar";document.documentElement.dir=fr?"ltr":"rtl";
+ document.getElementById("langBtn").textContent=fr?"العربية":"Français";
+ if(fr){Object.entries(translations.fr).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});}
+ else location.reload();
+});
+document.getElementById("requestForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const fr=currentLang==="fr";
+ const fields=fr?["Nom","Téléphone","Destination","Type de visa","Demande"]:["الاسم الكامل","رقم الهاتف","بلد الوجهة","نوع التأشيرة","تفاصيل الطلب"];
+ const values=[document.getElementById("name").value.trim(),document.getElementById("phone").value.trim(),document.getElementById("destination").value,document.getElementById("visa").value,document.getElementById("message").value.trim()||"-"];
+ const summary=fields.map((x,i)=>x+": "+values[i]).join("\n");
+ const result=document.getElementById("result");result.textContent=(fr?"Résumé de votre demande :\n":"ملخص طلبك:\n")+summary;result.style.display="block";
+ document.getElementById("copyBtn").style.display="inline-block";
+});
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ const text=document.getElementById("result").textContent;
+ try{await navigator.clipboard.writeText(text);alert(currentLang==="fr"?"Résumé copié.":"تم نسخ الملخص.");}
+ catch(e){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();alert(currentLang==="fr"?"Résumé copié.":"تم نسخ الملخص.");}
+});
+document.getElementById("requestForm").addEventListener("reset",()=>{document.getElementById("result").style.display="none";document.getElementById("copyBtn").style.display="none";});
+</script>
+</body>
+</html>
